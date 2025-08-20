@@ -1,0 +1,384 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  6.1 Footer Style 1
+/*----------------------------------------*/
+
+.#{$theme-prefix}-footer {
+    @media #{$lg,$md,$sm,$xs} {
+        padding-top: 80px;
+    }
+
+    &-bg {
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    &-social {
+        & a {
+            position: relative;
+            text-transform: capitalize;
+            @include at-transition();
+
+            &:not(:last-child) {
+                margin-right: 40px;
+
+                &::after {
+                    position: absolute;
+                    width: 4px;
+                    height: 4px;
+                    top: 50%;
+                    left: 38px;
+                    content: "";
+                    rotate: 50deg;
+                    transform: translateY(-50%);
+                    border: 1px solid var(--at-theme-primary);
+                }
+            }
+
+            &:hover {
+                color: var(--at-common-white);
+            }
+        }
+    }
+
+    &-contact {
+        padding: 0;
+        margin: 0;
+
+        & a {
+            display: block;
+            @include at-transition();
+
+            & span {
+                color: var(--at-common-white);
+                @include at-transition();
+            }
+
+            &:hover {
+                color: var(--at-theme-primary);
+
+                &>span {
+                    color: var(--at-common-white);
+                }
+            }
+        }
+    }
+
+    &-location {
+        & a {
+            @include at-transition();
+
+            &:hover {
+                color: var(--at-theme-primary);
+            }
+        }
+    }
+
+    &-top-shape {
+        width: 10px;
+        height: 10px;
+        top: 50%;
+        rotate: 45deg;
+        display: inline-block;
+        transform: translateY(-50%);
+        border: 1px solid var(--at-theme-primary);
+        margin-bottom: 20px;
+    }
+
+    &-link {
+        & ul {
+            list-style: none;
+
+            & li {
+                position: relative;
+                display: block;
+                padding-left: 14px;
+
+                &:not(:last-child) {
+                    margin-bottom: 10px;
+                }
+
+                &::before {
+                    position: absolute;
+                    width: 4px;
+                    height: 4px;
+                    top: 50%;
+                    left: 0;
+                    content: "";
+                    rotate: 50deg;
+                    transform: translateY(-50%);
+                    border: 1px solid #254443;
+                }
+
+                & a {
+                    font-weight: 500;
+                    font-size: 14px;
+                    line-height: 100%;
+                    text-transform: capitalize;
+                    color: var(--at-common-white);
+                    @include at-transition();
+
+                    &:hover {
+                        color: var(--at-theme-primary);
+                    }
+                }
+            }
+        }
+    }
+
+    &-newsletter {
+        &-input {
+            width: 267px;
+
+            & input {
+                height: 54px;
+                padding-right: 50px;
+                color: var(--at-common-white);
+                background: #163433;
+                border: 0;
+
+                &::placeholder {
+                    font-weight: 400;
+                    font-size: 14px;
+                    line-height: 1;
+                    color: rgba($color: #fff, $alpha: .4);
+                }
+            }
+        }
+
+        &-icon {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            color: var(--at-common-white);
+            transform: translateY(-50%);
+        }
+    }
+
+    &-widget {
+        position: relative;
+        padding-top: 44px;
+        padding-bottom: 44px;
+        width: 100%;
+
+        @media #{$lg,$md,$sm,$xs} {
+            padding-top: 0;
+            margin-bottom: 50px;
+            padding-bottom: 0;
+        }
+
+        @media #{$md,$sm,$xs} {
+            margin-bottom: 40px;
+            padding-bottom: 0;
+        }
+
+        @media #{$sm,$xs} {
+            text-align: center;
+        }
+
+        &-title {
+            font-weight: 400;
+            font-size: 20px;
+            line-height: 1;
+            text-transform: capitalize;
+            color: var(--at-common-white);
+            @media #{$lg,$md,$sm,$xs} {
+                margin-bottom: 20px;
+            }
+        }
+
+        & p {
+            margin-right: 45px;
+
+            @media #{$xl,$lg,$md,$sm,$xs} {
+                margin-right: 0;
+            }
+        }
+
+        &::after {
+            position: absolute;
+            width: 1px;
+            height: 100%;
+            top: 0;
+            right: 0;
+            content: "";
+            background: var(--at-border-2);
+
+            @media #{$lg,$md,$sm,$xs} {
+                display: none;
+            }
+        }
+
+        & .at-about-opening {
+            & p {
+                margin-right: 0;
+            }
+        }
+    }
+
+    @media #{$lg,$md,$sm,$xs} {
+        padding-bottom: 0;
+    }
+}
+
+.footer-col {
+    &-1 {
+        margin-left: -23px;
+
+        @media #{$xl} {
+            margin-left: -10px;
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            margin-left: 0;
+        }
+
+        &.at-footer-widget {
+            padding-left: 0;
+
+            &::after {
+                right: -63px;
+            }
+        }
+    }
+
+    &-2 {
+        margin-left: 90px;
+        margin-right: 120px;
+
+        @media #{$lg,$md,$sm,$xs} {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        &.at-footer-widget {
+
+            &::after {
+                right: -74px;
+            }
+        }
+    }
+
+    &-3 {
+        margin-left: 28px;
+        margin-right: 60px;
+
+        @media #{$xl,$lg,$md,$sm,$xs} {
+            margin-left: 0;
+        }
+
+        &.at-footer-widget {
+
+            &::after {
+                right: -100px;
+
+                @media #{$xl} {
+                    right: -63px;
+                }
+            }
+        }
+    }
+
+    &-4 {
+        margin-left: 68px;
+
+        @media #{$xl} {
+            margin-left: 35px;
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            margin-left: 0;
+        }
+
+        &.at-footer-widget {
+            &::after {
+                display: none;
+            }
+        }
+    }
+}
+
+.#{$theme-prefix}-copyright {
+    &-wrapp {
+        position: relative;
+        padding-top: 25px;
+
+        &::before,
+        &::after {
+            position: absolute;
+            width: 43.7%;
+            height: 1px;
+            top: 0;
+            left: 0;
+            content: "";
+            background: var(--at-theme-primary);
+
+            @media #{$sm} {
+                width: 38.7%;
+            }
+
+            @media #{$xs} {
+                width: 30.7%;
+            }
+        }
+
+        &::after {
+            left: auto;
+            right: 0;
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            margin-top: 30px;
+        }
+    }
+
+    &-logo {
+        margin-top: -45px;
+
+        @media #{$lg,$md,$sm} {
+            margin-top: -80px;
+        }
+
+        @media #{$xs} {
+            margin-top: -100px;
+        }
+    }
+
+    &-text {
+        & p {
+            font-size: 14px;
+            margin-bottom: 0;
+
+            & a {
+                color: var(--at-common-white);
+                @include at-transition();
+
+                &:hover {
+                    color: var(--at-theme-primary);
+                }
+            }
+        }
+    }
+
+    &-menu {
+        & a {
+            font-size: 14px;
+            color: var(--at-common-white);
+            @include at-transition();
+
+            &:not(:last-child) {
+                margin-right: 37px;
+
+                @media #{$md,$sm,$xs} {
+                    margin-right: 15px;
+                }
+            }
+
+            &:hover {
+                color: var(--at-theme-primary);
+            }
+        }
+    }
+}

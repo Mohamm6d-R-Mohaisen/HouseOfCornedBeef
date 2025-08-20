@@ -1,0 +1,44 @@
+@use '../utils' as *;
+
+/*----------------------------------------*/
+/*  2.12 Section Title
+/*----------------------------------------*/
+
+.#{$theme-prefix}-section {
+    &-title {
+        font-weight: 400;
+        font-size: 48px;
+        line-height: 1.2;
+        margin-top: -70px;
+        color: var(--at-common-white);
+        @media #{$sm} {
+            font-size: 40px;
+        }
+
+        @media #{$xs} {
+            font-size: 25px;
+        }
+
+        &-shape {
+            width: 90px;
+            height: 150px;
+            display: inline-block;
+            &.gradient-bg{
+                background: linear-gradient(180deg, rgba(12, 37, 36, 0) 0%, #0c2524 100%), url("path_to_image");
+            }
+
+            &.light-bg{
+                background: linear-gradient(180deg, rgba(16, 43, 42, 0) 0%, #102b2a 100%), url("path_to_image");
+            }
+
+            &.at-transparent{
+                background: none;
+            }
+        }
+    }
+    &-note{
+        font-size: 14px;
+        text-transform: capitalize;
+        margin-bottom: 0;
+    }
+}

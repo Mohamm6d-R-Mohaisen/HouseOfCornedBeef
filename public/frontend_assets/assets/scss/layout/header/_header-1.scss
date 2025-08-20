@@ -1,0 +1,280 @@
+@use '../../utils' as *;
+/*----------------------------------------*/
+/*  3.1 Header Style 1
+/*----------------------------------------*/
+
+.#{$theme-prefix}-header {
+    &-plr {
+        padding-left: 150px;
+        padding-right: 150px;
+
+        @media #{$x4l,$x3l} {
+            padding-left: 100px;
+            padding-right: 100px;
+        }
+
+        @media #{$xxl,$xl} {
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+
+        @media #{$lg} {
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        @media #{$md,$sm,$xs} {
+            padding-left: 0px;
+            padding-right: 0px;
+        }
+    }
+
+    &-top {
+        padding: 5px 0;
+        padding-bottom: 16px;
+    }
+
+    &-bottom {
+        &.sticky1 {
+            @media #{$md,$sm,$xs} {
+                padding-top: 15px;
+            }
+
+            & .at-header-logo {
+                display: none;
+
+                @media #{$md,$sm,$xs} {
+                    display: block;
+                }
+            }
+
+            & .at-header-right-toggle {
+                display: none;
+
+                @media #{$md,$sm,$xs} {
+                    display: block;
+                }
+            }
+
+        }
+
+        &.header-sticky {
+            & .at-header-logo {
+                display: block;
+            }
+
+            & .at-header-right-toggle {
+                display: block;
+            }
+        }
+    }
+
+    &-logo {
+        @media #{$lg} {
+            position: relative;
+            left: 39px;
+        }
+    }
+
+    &-lang {
+        position: relative;
+        cursor: pointer;
+
+        &-list {
+            position: absolute;
+            top: 140%;
+            left: 0;
+            z-index: 11;
+            padding: 15px 15px;
+            min-width: 100px;
+            background: var(--at-theme-primary);
+            box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.12);
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+
+            & li {
+                color: var(--at-common-white);
+                text-align: left;
+                list-style: none;
+
+                &:hover {
+                    color: #102B2A;
+                }
+            }
+
+            &.at-lang-list-open {
+                visibility: visible;
+                opacity: 1;
+                top: 133%;
+            }
+        }
+
+        &-selected-lang {
+            font-size: 14px;
+            color: var(--at-common-white);
+            background-color: transparent;
+            transition: .3s;
+        }
+
+    }
+
+    &-info {
+        position: relative;
+        padding-bottom: 7px;
+
+        &::after {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 714px;
+            height: 1px;
+            content: "";
+            background: var(--at-theme-primary);
+
+            @media #{$x4l,$x3l} {
+                width: 614px;
+            }
+
+            @media #{$xxl} {
+                width: 580px;
+            }
+
+            @media #{$xl} {
+                width: 480px;
+            }
+
+            @media #{$lg} {
+                width: 400px;
+            }
+        }
+
+        &.info-right {
+            &::after {
+                left: auto;
+                right: 0;
+            }
+        }
+
+        &-item {
+            position: relative;
+
+            &:not(:last-child) {
+                padding-right: 24px;
+                margin-right: 24px;
+
+                @media #{$lg} {
+                    padding-right: 10px;
+                    margin-right: 10px;
+                }
+
+                &::after {
+                    position: absolute;
+                    width: 4px;
+                    height: 4px;
+                    top: 50%;
+                    right: 0;
+                    content: "";
+                    rotate: 50deg;
+                    transform: translateY(-50%);
+                    border: 1.5px solid var(--at-theme-primary);
+                }
+            }
+        }
+
+        &-text {
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 1;
+            color: var(--at-common-white);
+            margin-bottom: 0;
+
+            & span {
+                font-weight: 400;
+                margin-left: 2px;
+                color: var(--at-text-body);
+            }
+        }
+
+        &-social {
+            &-list {
+                & ul {
+                    & li {
+                        display: inline-block;
+
+                        & a {
+                            font-size: 10px;
+                            @include at-transition();
+                            margin-right: 6px;
+
+                            &:hover {
+                                color: var(--at-theme-primary);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        &-right {
+            & a {
+                font-size: 14px;
+                font-weight: 400;
+                color: var(--at-text-body);
+
+                & span {
+                    font-weight: 500;
+                    color: var(--at-common-white);
+                }
+            }
+        }
+    }
+
+    &-transparent {
+        position: absolute;
+        width: 100%;
+        z-index: 55;
+    }
+}
+
+.header-sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    opacity: 1;
+    width: 100%;
+    z-index: 99;
+    padding: 0 15px;
+    visibility: visible;
+    background: var(--at-common-black);
+    box-shadow: 0px 1px 3px 0px rgba(18, 20, 32, 0.14);
+    animation: 0.95s ease 0s normal forwards 1 running headerSlideDown;
+    -webkit-animation: 0.95s ease 0s normal forwards 1 running headerSlideDown;
+
+    @media #{$md,$sm,$xs} {
+        padding-bottom: 15px;
+    }
+
+    &::after {
+        position: absolute;
+        content: "";
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        backdrop-filter: blur(10px);
+        z-index: -1;
+    }
+
+    & .at-header-menu>nav>ul>li>a {
+        padding: 22px 0;
+        color: var(--at-common-white);
+    }
+
+    &.at-header-mob-space {
+        @media #{$lg,$md,$xs} {
+            padding: 15px 0;
+        }
+    }
+}

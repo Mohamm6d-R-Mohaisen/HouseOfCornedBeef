@@ -1,0 +1,91 @@
+@use '../../utils' as *;
+/*----------------------------------------*/
+/*  5.2 Sidebar css
+/*----------------------------------------*/
+
+.#{$theme-prefix}-sidebar {
+    &-banner {
+        padding: 20px;
+        border: 1px solid var(--at-theme-primary);
+
+        & img {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+    }
+
+    &-title {
+        font-weight: 400;
+        font-size: 24px;
+        line-height: 1;
+        color: var(--at-common-white);
+        margin-bottom: 0;
+    }
+
+    &-widget{
+        &-wrapp{
+            @media #{$md,$sm} {
+                margin-top: 60px;
+            }
+            @media #{$xs} {
+                margin-top: 10px;
+            }
+        }
+    }
+}
+
+.sidebar-widget {
+    &-title {
+        position: relative;
+        font-weight: 400;
+        font-size: 24px;
+        line-height: 1;
+        padding-left: 30px;
+        margin-bottom: 30px;
+        display: inline-block;
+        color: var(--at-common-white);
+
+        &::before {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: 4px;
+            left: 0;
+            transform: rotate(45deg);
+            display: inline-block;
+            content: "";
+            border: 1px solid var(--at-theme-primary);
+        }
+    }
+
+    &-content {
+        & ul {
+            & li {
+                display: block;
+
+                & a {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    padding-bottom: 20px;
+                    margin-bottom: 20px;
+                    color: var(--at-common-white);
+                    border-bottom: 1px solid var(--at-border-2);
+                    @include at-transition();
+
+                    &:hover {
+                        border-bottom: 1px solid var(--at-theme-primary);
+
+                        & span {
+                            color: var(--at-theme-primary);
+                        }
+                    }
+
+                    & span {
+                        color: rgba($color: #fff, $alpha: .5);
+                    }
+                }
+            }
+        }
+    }
+}

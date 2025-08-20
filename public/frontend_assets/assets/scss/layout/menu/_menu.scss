@@ -1,0 +1,156 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  4.1 Main menu css
+/*----------------------------------------*/
+.#{$theme-prefix}-main {
+    &-menu {
+        &>nav {
+            &>ul {
+                &>li {
+                    position: relative;
+                    display: inline-block;
+
+                    &:not(:last-child) {
+                        padding-right: 40px;
+                        margin-right: 40px;
+
+                        @media #{$lg} {
+                            padding-right: 30px;
+                            margin-right: 30px;
+                        }
+                        
+                        @media #{$md} {
+                            margin-right: 20px;
+                        }
+
+                        &::after {
+                            position: absolute;
+                            width: 4px;
+                            height: 4px;
+                            top: 50%;
+                            right: 0;
+                            transform: translateY(-50%);
+                            content: "";
+                            border: 1px solid #254443;
+                        }
+                    }
+
+                    & a {
+                        font-weight: 500;
+                        font-size: 14px;
+                        padding: 17px 0;
+                        display: inline-block;
+                        text-transform: capitalize;
+                        color: var(--at-common-white);
+                    }
+
+                    & .submenu {
+                        position: absolute;
+                        width: 240px;
+                        z-index: 999;
+                        padding: 25px 0px;
+                        top: 100%;
+                        opacity: 0;
+                        visibility: hidden;
+                        transition: .4s;
+                        text-align: left;
+                        margin-left: 0;
+                        transform-origin: top;
+                        transition-duration: .1s;
+                        backdrop-filter: blur(8px);
+                        background: var(--at-common-black);
+                        box-shadow: 0px 10px 30px 0px rgba(25, 25, 26, 0.1);
+                        @include at-transform(perspective(300px) rotateX(-18deg));
+
+                        & li {
+                            list-style: none;
+                            display: block;
+                            padding: 0 30px;
+                            position: relative;
+
+                            &:not(:last-child) {
+                                margin-bottom: 18px;
+                            }
+
+                            & .submenu {
+                                left: 100%;
+                                top: 0;
+                            }
+
+                            & a {
+                                position: relative;
+                                display: block;
+                                font-size: 15px;
+                                font-weight: 500;
+                                line-height: 1;
+                                padding: 0 0;
+                                text-transform: capitalize;
+
+                                &::before {
+                                    position: absolute;
+                                    top: 50%;
+                                    left: 0;
+                                    content: "";
+                                    height: 2px;
+                                    width: 0px;
+                                    opacity: 0;
+                                    visibility: hidden;
+                                    display: inline-block;
+                                    transition: all 0.3s ease-out 0s;
+                                    background-color: var(--at-common-white);
+                                    transform: translateY(-50%);
+                                }
+                            }
+
+                            &:hover {
+                                & .submenu {
+                                    opacity: 1;
+                                    visibility: visible;
+                                }
+
+                                &>a {
+                                    padding-left: 25px;
+
+                                    &::before {
+                                        width: 20px;
+                                        visibility: visible;
+                                        opacity: 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    &:hover {
+                        &>a {
+                            color: var(--at-theme-primary);
+                        }
+
+                        & .submenu {
+                            opacity: 1;
+                            visibility: visible;
+                            transition-duration: .2s;
+                            @include at-transform(perspective(300px) rotateX(0deg));
+                        }
+                    }
+                }
+            }
+        }
+
+        &-2 {
+            &>nav {
+                &>ul {
+                    &>li {
+                        &:not(:last-child) {
+                            @media #{$lg} {
+                                padding-right: 35px;
+                                margin-right: 35px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

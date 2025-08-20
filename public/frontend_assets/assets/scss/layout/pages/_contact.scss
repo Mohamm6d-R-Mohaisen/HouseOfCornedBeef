@@ -1,0 +1,98 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  7.4 contact css
+/*----------------------------------------*/
+
+.#{$theme-prefix}-contact {
+    &-wrapp {
+
+        @media #{$xxl,$xl,$lg,$md,$sm,$xs} {
+            margin-left: 0;
+        }
+        @media #{$md,$sm,$xs} {
+            margin-bottom: 40px;
+        }
+
+        & > p{
+            @media #{$md,$sm,$xs} {
+                margin-bottom: 30px;
+            }
+        }
+    }
+
+    &-thumb {
+        & img {
+            width: 100%;
+        }
+        @media #{$md,$sm,$xs} {
+            margin-bottom: 30px;
+        }
+    }
+
+    &-title {
+        &-box {
+            @media #{$md,$sm,$xs} {
+                margin-bottom: 30px;
+            }
+        }
+    }
+
+    &-map {
+        @media #{$md,$sm,$xs} {
+            margin-bottom: 0;
+        }
+
+        & iframe{
+            @media #{$md,$sm,$xs} {
+                width: 100%;
+                margin: 0;
+            }
+        }
+    }
+
+    &-bottom {
+        & .at-about-opening {
+            @media #{$xs} {
+                margin-bottom: 30px;
+            }
+        }
+    }
+
+    &-brand {
+        position: absolute;
+        bottom: -72px;
+        right: 95px;
+    }
+
+    &-info {
+        margin-right: 24px;
+
+        &:not(:last-child) {
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--at-border-2);
+        }
+    }
+
+    &-input {
+        position: relative;
+
+        & input {
+            height: 50px;
+        }
+
+        &-icon {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+        }
+    }
+
+    &-comment {
+        & textarea {
+            height: 200px;
+        }
+    }
+}

@@ -1,0 +1,22 @@
+
+// font url
+
+$font-url: 'https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Lora:ital,wght@0,400..700;1,400..700&display=swap';
+
+// font family
+$font-family: (
+    'ff': (
+        'body': '"Jost", sans-serif',
+        'heading': '"Lora", sans-serif',
+        'p': '"Jost", sans-serif',
+        'fontawesome': '"Font Awesome 6 Pro", sans-serif',
+    )
+);
+
+// font size
+$font-size: (
+    'fz': (
+        'body': 16px,
+        'p': 16px,
+    )
+);

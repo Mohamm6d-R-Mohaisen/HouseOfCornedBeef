@@ -1,0 +1,101 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  5.1 Postbox css
+/*----------------------------------------*/
+
+.#{$theme-prefix}-postbox {
+    &-thumb{
+        & img{
+            width: 100%;
+        }
+        @media #{$sm} {
+            margin-bottom: 30px;
+        }
+        @media #{$xs} {
+            margin-bottom: 20px;
+        }
+
+        &-sm{
+            @media #{$sm,$xs} {
+                margin-bottom: 20px;
+            }
+        }
+    }
+    & p{
+        margin-bottom: 30px;
+        @media #{$xs} {
+            margin-bottom: 10px;
+        }
+    }
+    &-title {
+        font-weight: 400;
+        font-size: 36px;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        @media #{$xs} {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+    }
+
+    &-quote {
+        padding: 65px 70px 60px 70px;
+        @media #{$sm} {
+            padding: 40px;
+        }
+        @media #{$xs} {
+            padding: 30px;
+        }
+    }
+
+    & .quote-icon {
+        display: block;
+        text-align: center;
+    }
+
+    &-details {
+        & blockquote {
+            & p {
+                font-weight: 400;
+                font-size: 24px;
+                line-height: 1.4;
+                text-align: center;
+                font-family: var(--at-ff-heading);
+                color: var(--at-common-white);
+                margin-bottom: 30px;
+            }
+
+            & cite {
+                font-weight: 400;
+                font-size: 18px;
+                line-height: 1;
+                display: block;
+                font-style: normal;
+                color: var(--at-common-white);
+            }
+
+            & span {
+                font-weight: 400;
+                font-size: 12px;
+                line-height: 1;
+                text-transform: uppercase;
+                color: var(--at-theme-primary);
+            }
+        }
+        @media #{$xs} {
+            margin-bottom: 20px;
+        }
+    }
+
+    &-text{
+        margin-top: 35px;
+        padding-top: 40px;
+        border-top: 1px solid var(--at-theme-primary);
+        & p{
+            & span{
+                color: var(--at-common-white);
+            }
+        }
+    }
+}

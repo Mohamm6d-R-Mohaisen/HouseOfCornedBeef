@@ -1,0 +1,167 @@
+@use '../../utils' as *;
+/*----------------------------------------*/
+/*  5.3 Blog css
+/*----------------------------------------*/
+
+.#{$theme-prefix}-blog {
+    &-item {
+        &.blog-above {
+            margin-top: -50px;
+        }
+
+        &:hover {
+            & .at-blog {
+                &-thumb {
+                    & a {
+                        & img {
+                            transform: scale(1.1);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    &-thumb {
+        overflow: hidden;
+
+        & img {
+            width: 100%;
+            transition: 1.2s;
+        }
+    }
+
+    &-meta {
+        &-title {
+            position: relative;
+            font-weight: 500;
+            font-size: 14px;
+            font-family: var(--at-ff-body);
+            line-height: 1;
+            text-transform: capitalize;
+            margin-bottom: 0;
+            margin-right: 23px;
+            padding-right: 23px;
+
+            &::after {
+                position: absolute;
+                width: 4px;
+                height: 4px;
+                top: 50%;
+                right: 0;
+                content: "";
+                rotate: 45deg;
+                transform: translateY(-50%);
+                border: 1px solid var(--at-theme-primary);
+            }
+        }
+
+        &-date {
+            font-weight: 400;
+            font-size: 14px;
+            text-transform: capitalize;
+            color: #84a1a0;
+            margin-bottom: 0;
+        }
+    }
+
+    &-title {
+        font-weight: 400;
+        font-size: 20px;
+        line-height: 1.5;
+        color: var(--at-common-white);
+        margin-bottom: 0;
+
+        & a {
+            @include at-transition();
+
+            &:hover {
+                color: var(--at-theme-primary);
+            }
+        }
+
+        &-box {
+            @media #{$lg,$md,$sm,$xs} {
+                margin-bottom: 40px;
+            }
+        }
+    }
+
+    &-wrapp {
+        & .row {
+            &.gx-60 {
+                @media #{$lg,$md,$sm,$xs} {
+                    --bs-gutter-x: 30px;
+                }
+            }
+
+            [class*="col-"] {
+                &:last-child {
+                    & .at-blog {
+                        &-item {
+                            margin-top: 80px;
+
+                            @media #{$lg,$md,$sm,$xs} {
+                                margin-top: 0;
+                            }
+                        }
+                    }
+                }
+
+                &:nth-child(2n+1) {
+                    & .at-blog {
+                        &-item {
+                            margin-bottom: 60px;
+
+                            @media #{$lg,$md,$sm,$xs} {
+                                margin-bottom: 30px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    &-wrapper {
+        @media #{$md,$sm,$xs} {
+            padding-top: 0;
+            padding-bottom: 75px;
+        }
+        & .row {
+            &.gx-50 {
+                @media #{$lg,$md,$sm,$xs} {
+                    --bs-gutter-x: 30px;
+                }
+            }
+        }
+
+        & .at-blog {
+            &-item {
+                margin-bottom: 95px;
+
+                @media #{$md,$sm,$xs} {
+                    margin-bottom: 40px;
+                }
+
+                &.blog-above {
+                    @media #{$md,$sm,$xs} {
+                        margin-top: 0;
+                    }
+                }
+
+                &.lg-mb {
+                    @media #{$lg,$md,$sm,$xs} {
+                        margin-bottom: 0;
+                    }
+                }
+
+                &.md-mb {
+                    @media #{$md,$sm,$xs} {
+                        margin-bottom: 40px;
+                    }
+                }
+            }
+        }
+    }
+}

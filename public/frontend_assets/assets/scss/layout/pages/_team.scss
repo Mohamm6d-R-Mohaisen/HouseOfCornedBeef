@@ -1,0 +1,314 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  7.19 team css
+/*----------------------------------------*/
+.#{$theme-prefix}-team {
+    &-item {
+        overflow: hidden;
+
+        &:hover {
+            & .at-team {
+                &-thumb {
+                    & a {
+                        &::before {
+                            top: 0;
+                            transform: scale(1);
+                            opacity: 0.7;
+                            visibility: visible;
+                        }
+
+                        & img{
+                            width: 100%;
+                        }
+                    }
+                }
+
+                &-social {
+                    top: 50%;
+                    opacity: 1;
+                    visibility: visible;
+                }
+            }
+        }
+    }
+
+    &-thumb {
+        overflow: hidden;
+
+        &>a {
+            position: relative;
+            display: block;
+            & img{
+                width: 100%;
+            }
+
+            &::before {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                top: 50%;
+                left: 0;
+                content: "";
+                background: #000;
+                opacity: 0;
+                visibility: hidden;
+                @include at-transition();
+            }
+        }
+    }
+
+    &-title {
+        font-weight: 400;
+        font-size: 32px;
+        line-height: 1;
+        color: var(--at-common-white);
+        margin-bottom: 0;
+        @media #{$lg,$md,$sm,$xs} {
+            font-size: 30px;
+        }
+        
+        &-box{
+            @media #{$lg,$md,$sm,$xs} {
+                margin-bottom: 40px;
+            }
+        }
+    }
+
+    &-desig {
+        text-transform: capitalize;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    &-social {
+        position: absolute;
+        top: 60%;
+        left: 0;
+        right: 0;
+        text-align: center;
+        margin: auto;
+        z-index: 2;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-50%);
+        @include at-transition();
+
+        & ul {
+            & li {
+                display: block;
+
+                & a {
+                    font-weight: 400;
+                    font-size: 16px;
+                    text-transform: capitalize;
+                    text-decoration: underline;
+                    color: rgba($color: #fff, $alpha: 0.4);
+                    @include at-transition();
+
+                    &:hover {
+                        color: var(--at-common-white);
+                        opacity: 1;
+                    }
+
+                }
+
+                &:not(:last-child) {
+                    margin-bottom: 15px;
+                }
+            }
+        }
+    }
+
+    &-inner {
+        & .at-team {
+            &-item {
+                margin-bottom: 60px;
+            }
+        }
+
+        & .row{
+            &.gx-50{
+                @media #{$xl,$lg,$md,$sm,$xs} {
+                    --bs-gutter-x: 30px;
+                }
+            }
+        }
+    }
+
+    &-details {
+        &-wrapp {
+            @media #{$xl} {
+                margin-left: 50px;
+            }
+
+            @media #{$lg,$md,$sm,$xs} {
+                margin-left: 0;
+            }
+        }
+
+        &-subtitle {
+            font-size: 16px;
+            display: block;
+            color: var(--at-theme-primary);
+        }
+
+        &-thumb {
+            & img {
+                width: 100%;
+            }
+        }
+
+        &-title {
+            font-size: 34px;
+            display: inline-block;
+            color: var(--at-common-white);
+            margin-bottom: 35px;
+
+            &-box {
+                & p {
+                    font-size: 16px;
+                    line-height: 1.9;
+                }
+            }
+        }
+
+        &-link-box {
+            & ul {
+                & li {
+                    position: relative;
+                    list-style: none;
+                    padding-left: 28px;
+                    color: var(--at-common-white);
+                    margin-bottom: 18px;
+
+                    & a {
+                        font-size: 18px;
+
+                        & b {
+                            position: absolute;
+                            left: 0;
+                            color: var(--at-theme-primary);
+                        }
+                    }
+                }
+            }
+        }
+
+        &-funfact {
+            &-box{
+                @media #{$lg} {
+                    margin-bottom: 85px;
+                }
+                @media #{$md,$sm,$xs} {
+                    margin-bottom: 0;
+                }
+            }
+
+            &-item {
+                &:last-child {
+                    margin-left: 94px;
+                }
+            }
+
+            &-number {
+                font-weight: 600;
+                font-size: 42px;
+                color: var(--at-common-white);
+                margin-bottom: 22px;
+            }
+
+            &-title {
+                font-weight: 500;
+                font-size: 18px;
+                color: var(--at-common-white);
+            }
+        }
+
+        &-progress-box {
+            @media #{$lg} {
+                margin-top: 0;
+            }
+
+            @media #{$md,$sm,$xs} {
+                margin-top: 60px;
+            }
+
+            & .at-progress {
+                &-bar-title {
+                    font-size: 18px;
+                    text-transform: capitalize;
+                }
+            }
+        }
+
+        &-contact {
+            &-item {
+                padding: 56px;
+                background-color: var(--at-common-black);
+
+                @media #{$xs} {
+                    padding: 30px;
+                }
+            }
+
+            &-title {
+                font-weight: 600;
+                font-size: 38px;
+                color: var(--at-common-white);
+                margin-bottom: 30px;
+
+                &-box {
+                    & p {
+                        font-size: 16px;
+                        line-height: 2;
+                    }
+                }
+            }
+
+
+            & .at-contact {
+                &-action {
+                    & .at-btn-secondary {
+                        width: 100%;
+                        padding: 17px 40px;
+                    }
+                }
+            }
+        }
+
+    }
+
+    &-contact {
+        &-box {
+            padding: 50px;
+            @media #{$md,$sm,$xs} {
+                margin-bottom: 40px;
+            }
+            @media #{$sm} {
+                padding: 30px;
+            }
+            @media #{$xs} {
+                padding: 20px;
+            }
+        }
+
+        &-input {
+            position: relative;
+        }
+
+        &-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            color: var(--at-common-white);
+            transform: translateY(-50%);
+        }
+
+        &-comment {
+            & textarea {
+                height: 100px;
+            }
+        }
+    }
+}

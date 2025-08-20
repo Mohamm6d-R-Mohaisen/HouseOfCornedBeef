@@ -1,0 +1,98 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  6.2 Footer Style 2
+/*----------------------------------------*/
+.#{$theme-prefix}-footer {
+    &-2-wrapper {
+        & .at-footer {
+            &-contact {
+                padding-bottom: 20px;
+                margin-bottom: 20px;
+                border-bottom: 1px solid var(--at-border-2);
+            }
+
+            &-widget{
+                @media #{$sm,$xs} {
+                    text-align: start;
+                }
+                padding: 0;
+                & p {
+                    margin-right: 46px;
+                }
+                
+                &::after{
+                    display: none;
+                }
+
+                &-title{
+                    @media #{$sm,$xs} {
+                        margin-bottom: 30px;
+                    }
+                }
+            }
+
+            &-link ul li {
+                @media #{$xs} {
+                    margin-bottom: 10px;
+                }
+              }
+        }
+
+        .footer-col {
+            &-2 {
+                &-2 {
+                    margin-left: 20px;
+
+                    @media #{$lg,$md,$sm,$xs} {
+                        margin-left: 0;
+                    }
+                }
+
+                &-3 {
+                    margin-left: 96px;
+
+                    @media #{$lg,$md,$sm,$xs} {
+                        margin-left: 0;
+                    }
+                }
+
+                &-4 {
+                    margin-left: 36px;
+
+                    @media #{$lg,$md,$sm,$xs} {
+                        margin-left: 0;
+                    }
+                }
+            }
+
+        }
+    }
+
+}
+
+.#{$theme-prefix}-copyright-2 {
+    &-wrapp {
+        border-top: 1px solid var(--at-theme-primary);
+
+        @media #{$lg,$md,$sm,$xs} {
+            margin-top: 30px;
+        }
+    }
+
+    &-text {
+        & p {
+            
+            margin-bottom: 0;
+
+            & a {
+                color: var(--at-common-white);
+                @include at-transition();
+
+                &:hover {
+                    color: var(--at-theme-primary);
+                }
+            }
+        }
+    }
+}

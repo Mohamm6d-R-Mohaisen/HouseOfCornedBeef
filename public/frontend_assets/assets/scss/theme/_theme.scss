@@ -1,0 +1,387 @@
+@use '../utils' as *;
+/*-----------------------------------------------------------------------------------
+
+    Template Name: La.Revi - Luxury Restaurant HTML Template
+    Author: Alfiroz_Tech
+    Support: alfiroztechnology@gmail.com
+    Description: La.Revi - Luxury Restaurant HTML Template
+    Version: 1.0
+
+-----------------------------------------------------------------------------------
+
+/************ TABLE OF CONTENTS ***************
+
+	-----------------
+    01. THEME CSS
+	-----------------
+		1.1 Common Classes
+		
+	-----------------
+    02. COMPONENTS css
+	-----------------
+		2.1 Back to top
+		2.2 Buttons
+		2.3 Animations
+		2.4 Preloader
+		2.5 Background
+		2.6 Nice Select
+		2.7 Pagination
+		2.8 Offcanvas
+		2.9 Breadcrumb
+		2.10 Accordion
+		2.11 Tab
+		2.12 Section Title
+
+	-----------------
+    03. HEADER CSS
+	-----------------
+		3.1 Header Style 1
+		3.2 Header Style 2
+
+
+    ---------------------------------
+	04. MENU CSS
+	---------------------------------
+		4.1 Main menu css
+		4.2 Mobilemenu css
+
+	---------------------------------
+	05. BLOG CSS
+	---------------------------------
+		5.1 Postbox css
+		5.2 Sidebar css
+		5.3 Blog css
+
+	---------------------------------
+	06. FOOTER CSS
+	---------------------------------
+		6.1 Footer Style 1
+		6.2 Footer Style 2
+
+	
+	---------------------------------
+	07. PAGES CSS
+	---------------------------------
+		7.1 about css
+		7.2 booking css
+		7.3 brand css
+		7.4 contact css
+		7.5 event css
+		7.6 funfact css
+		7.7 hero css
+		7.8 slider css
+		7.9 text slide css
+		7.10 service css
+		7.11 categorie css
+		7.12 cta css
+		7.13 comming css
+		7.14 progress css
+		7.15 menus css
+		7.16 history css
+		7.17 instagram css
+		7.18 reservation css
+		7.19 team css
+		7.20 testimonial css
+		7.21 video css
+		7.22 flatpickr css
+		7.23 product css
+		7.24 cart css
+		7.25 order css
+		7.26 checkout css
+		7.27 error css
+
+**********************************************/
+
+
+/*----------------------------------------*/
+/*  1.1 Theme Default
+/*----------------------------------------*/
+
+@import url($font-url);
+
+.container,
+.container-lg,
+.container-md,
+.container-sm,
+.container-xl,
+.container-xxl {
+	max-width: 1330px;
+	--bs-gutter-x: 30px;
+}
+
+.container-1310 {
+	max-width: 1340px;
+	--bs-gutter-x: 30px;
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+/*---------------------------------
+	typography css start 
+---------------------------------*/
+body {
+	font-size: 16px;
+	line-height: 26px;
+	font-weight: normal;
+	color: var(--at-text-body);
+	font-family: var(--at-ff-body);
+	overflow-x: hidden;
+	background-color: #102B2A;
+}
+
+img {
+	max-width: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	margin-top: 0px;
+	font-weight: 500;
+	line-height: 1.2;
+	@include at-transition(color);
+	color: var(--at-common-black);
+	font-family: var(--at-ff-heading);
+}
+
+h1 {
+	font-size: 40px;
+}
+
+h2 {
+	font-size: 36px;
+}
+
+h3 {
+	font-size: 28px;
+}
+
+h4 {
+	font-size: 24px;
+}
+
+h5 {
+	font-size: 20px;
+}
+
+h6 {
+	font-size: 16px;
+}
+
+ul {
+	margin: 0px;
+	padding: 0px;
+}
+
+p {
+	font-size: 16px;
+	font-weight: 400;
+	margin-bottom: 15px;
+	line-height: 26px;
+	font-family: var(--at-ff-p);
+	color: var(--at-text-body);
+}
+
+
+a,
+button,
+p,
+input,
+select,
+textarea,
+li,
+.transition-3 {
+	@extend %transition;
+}
+
+a:not([href]):not([class]),
+a:not([href]):not([class]):hover {
+	color: inherit;
+	text-decoration: none;
+}
+
+a:focus,
+.button:focus {
+	text-decoration: none;
+	outline: none;
+}
+
+a:focus,
+a:hover {
+	color: inherit;
+	text-decoration: none;
+}
+
+a,
+button {
+	color: inherit;
+	outline: none;
+	border: none;
+	background: transparent;
+}
+
+button:hover {
+	cursor: pointer;
+}
+
+button:focus {
+	outline: 0;
+}
+
+.uppercase {
+	text-transform: uppercase;
+}
+
+.capitalize {
+	text-transform: capitalize;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="password"],
+input[type="url"],
+textarea {
+	outline: none;
+	height: 50px;
+	width: 100%;
+	line-height: 50px;
+	font-size: 14px;
+	padding-left: 20px;
+	padding-right: 40px;
+	color: var(--at-text-body);
+	border: 1px solid var(--at-border-2);
+	background: none;
+	resize: none;
+	scroll-behavior: unset;
+
+	@include at-placeholder {
+		color: var(--at-text-body);
+	}
+
+	&:focus {
+		border-color: var(--at-theme-primary);
+
+		&::placeholder {
+			opacity: 0;
+		}
+	}
+
+}
+
+textarea {
+	line-height: 1.4;
+	padding-top: 17px;
+	padding-bottom: 17px;
+}
+
+input[type="color"] {
+	appearance: none;
+	-moz-appearance: none;
+	-webkit-appearance: none;
+	background: none;
+	border: 0;
+	cursor: pointer;
+	height: 100%;
+	width: 100%;
+	padding: 0;
+	border-radius: 50%;
+}
+
+*::-moz-selection {
+	background: var(--at-common-black);
+	color: var(--at-common-white);
+	text-shadow: none;
+}
+
+*::-moz-selection {
+	background: var(--at-common-black);
+	color: var(--at-common-white);
+	text-shadow: none;
+}
+
+*::selection {
+	background: var(--at-common-black);
+	color: var(--at-common-white);
+	text-shadow: none;
+}
+
+*::-moz-placeholder {
+	color: var(--at-common-black);
+	font-size: 14px;
+	opacity: 1;
+}
+
+*::placeholder {
+	color: var(--at-common-black);
+	font-size: 14px;
+	opacity: 1;
+}
+
+.at-line-black {
+	display: inline;
+	transition: all 0.3s linear;
+	background-repeat: no-repeat;
+	background-size: 0% 1px, 0 1px;
+	background-position: 100% 100%, 0 100%;
+	background-image: linear-gradient(#141820, #141820), linear-gradient(#141820, #141820);
+
+	&:hover {
+		background-size: 0% 1px, 100% 1px;
+	}
+}
+
+.at-line-white {
+	display: inline;
+	transition: all 0.3s linear;
+	background-repeat: no-repeat;
+	background-size: 0% 1px, 0 1px;
+	background-position: 100% 100%, 0 100%;
+	background-image: linear-gradient(#fff, #fff), linear-gradient(#fff, #fff);
+
+	&:hover {
+		background-size: 0% 1px, 100% 1px;
+	}
+}
+
+.#{$theme-prefix}-space {
+	padding-top: 120px;
+	padding-bottom: 120px;
+
+	@media #{$lg,$md,$sm,$xs} {
+		padding-top: 80px;
+		padding-bottom: 80px;
+	}
+
+	&-top {
+		padding-top: 120px;
+
+		@media #{$lg,$md,$sm,$xs} {
+			padding-top: 80px;
+		}
+	}
+
+	&-bottom {
+		padding-bottom: 120px;
+
+		@media #{$lg,$md,$sm,$xs} {
+			padding-bottom: 80px;
+		}
+	}
+}

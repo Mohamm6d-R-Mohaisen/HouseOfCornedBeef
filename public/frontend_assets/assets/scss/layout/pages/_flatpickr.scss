@@ -1,0 +1,272 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  7.22 flatpickr css
+/*----------------------------------------*/
+
+.flatpickr{
+    &-calendar {
+        background: #191921;
+        border: 1px solid #2f2f37;
+        border-radius: 5px;
+        box-shadow: 0 10px 20px 4px rgba(20, 20, 20, 0.14);
+    
+        &.open {
+            padding: 30px;
+            width: 384px;
+            margin-top: 5px;
+            padding-top: 20px;
+            padding-bottom: 35px;
+    
+            @media #{$xs} {
+                width: 340px;
+            }
+    
+            &::after {
+                display: none !important;
+            }
+    
+            & .flatpickr-months {
+                margin-bottom: 13px;
+    
+                & .flatpickr-prev-month,
+                .flatpickr-next-month {
+                    line-height: 35px;
+                    padding: 0;
+                }
+    
+                & .flatpickr-prev-month {
+                    top: 20px;
+                    left: 35px;
+                    transition: .3s;
+    
+                    & svg {
+                        width: 18px;
+                        height: 18px;
+                        fill: #57595F;
+    
+                        & path {
+                            fill: #57595F;
+                        }
+                    }
+    
+                    &:hover {
+                        & svg {
+                            & path {
+                                fill: var(--at-theme-primary);
+                            }
+                        }
+                    }
+                }
+    
+                & .flatpickr-next-month {
+                    top: 20px;
+                    right: 35px;
+                    transition: .3s;
+    
+                    & svg {
+                        width: 18px;
+                        height: 18px;
+                        fill: #57595F;
+    
+                        & path {
+                            fill: #57595F;
+                        }
+                    }
+    
+                    &:hover {
+                        & svg {
+                            & path {
+                                fill: var(--at-theme-primary);
+                            }
+                        }
+                    }
+                }
+    
+                & .flatpickr-month {
+                    & .flatpickr-current-month {
+                        font-weight: 400;
+                        font-size: 16px;
+                        letter-spacing: -0.02em;
+                        color: var(--at-text-body);
+    
+                        & .flatpickr-monthDropdown-months:hover {
+                            background: transparent;
+                        }
+    
+                        & .flatpickr-monthDropdown-months {
+                            font-weight: 400;
+                            -webkit-appearance: none;
+                            -moz-appearance: none;
+                            appearance: none;
+                            padding: 0;
+                        }
+    
+                        & input.cur-year {
+                            font-size: 18px;
+                            font-weight: 400;
+                            color: var(--at-text-body);
+                        }
+    
+                        & .numInputWrapper {
+                            & span {
+                                display: none;
+                            }
+    
+                            &:hover {
+                                background: transparent;
+                            }
+                        }
+                    }
+                }
+            }
+    
+            & .flatpickr-innerContainer {
+                justify-content: center;
+            }
+    
+            & .dayContainer {
+                justify-content: center;
+            }
+    
+            & .flatpickr-days {
+                padding-top: 2px;
+            }
+    
+            & .flatpickr-innerContainer {
+                & .flatpickr-weekdaycontainer {
+                    & span {
+                        color: #57595F;
+                        font-size: 15px;
+                        font-weight: 400;
+                    }
+                }
+    
+                & .flatpickr-days {
+    
+                    & .flatpickr-day.flatpickr-disabled,
+                    .flatpickr-day.flatpickr-disabled:hover,
+                    .flatpickr-day.prevMonthDay,
+                    .flatpickr-day.nextMonthDay,
+                    .flatpickr-day.notAllowed,
+                    .flatpickr-day.notAllowed.prevMonthDay,
+                    .flatpickr-day.notAllowed.nextMonthDay {
+                        color: #9d9c9d;
+                    }
+    
+                    & .flatpickr-day {
+                        border: 1px solid #2f2f37;
+                        border-radius: 0;
+                        width: 46px;
+                        max-width: 46px;
+                        margin-right: -1px;
+                        height: 44px;
+                        margin-top: -1px;
+                        font-weight: 400;
+                        font-size: 16px;
+                        letter-spacing: -0.02em;
+                        text-align: center;
+                        color: var(--at-text-body);
+    
+                        @media #{$xs} {
+                            width: 40px;
+                            max-width: 40px;
+                            height: 40px;
+                        }
+    
+                        &.today,
+                        &.selected {
+                            color: var(--at-common-white);
+                            background-color: var(--at-theme-primary);
+                            border: none;
+                        }
+    
+                        &:hover {
+                            color: var(--at-common-white);
+                            background-color: var(--at-theme-primary);
+                        }
+    
+                        &.today {
+                            &:hover {
+                                color: var(--at-common-white);
+                                background-color: var(--at-theme-primary);
+                                border: none;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    
+        & .flatpickr-weekdays {
+            display: none;
+        }
+    
+        &.arrowTop {
+            &::before {
+                content: none;
+            }
+        }
+
+        &.arrowBottom::before {
+            border: none
+        }
+
+        &.noCalendar.hasTime .flatpickr-time {
+            border: 0;
+        }
+    }
+
+    &-time {
+        & input {
+            &.flatpickr-hour,
+            &.flatpickr-minute {
+                font-weight: bold;
+                background-color: #20202b;
+                height: 40px;
+                border: 1px solid #2f2f37;
+                border-radius: 5px;
+                color: var(--at-text-body);
+                resize: none;
+            }
+        }
+    
+        & .flatpickr-am-pm {
+            border-radius: 5px;
+            margin-left: 5px;
+    
+            &:hover,
+            &:focus {
+                color: var(--at-common-white);
+                background: var(--at-theme-primary);
+            }
+        }
+    }
+}
+
+.calender-active.open .flatpickr-innerContainer .flatpickr-days .flatpickr-day.today:hover {
+    color: var(--at-common-white);
+    background-color: var(--at-theme-primary);
+}
+
+.calender-active.open .flatpickr-innerContainer .flatpickr-days .flatpickr-day.today,
+.flatpickr-calendar.open .flatpickr-innerContainer .flatpickr-days .flatpickr-day.selected {
+    color: var(--at-common-white);
+    background-color: var(--at-theme-primary);
+}
+
+.calender-active.open .flatpickr-innerContainer .flatpickr-days .flatpickr-day:hover {
+    color: var(--at-common-white);
+    background-color: var(--at-theme-primary);
+}
+
+.calender-active.open {
+    box-shadow: 0 10px 20px 4px rgba(20, 20, 20, 0.14);
+    background: #faf5ef;
+}
+
+.flatpickr-current-month {
+    & .nice-select::after {
+        display: none;
+    }
+}

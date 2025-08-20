@@ -1,0 +1,68 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  7.9 text slide css
+/*----------------------------------------*/
+.#{$theme-prefix}-text {
+    &-slider {
+        &-title {
+            font-weight: 400;
+            font-size: 64px;
+            line-height: 1;
+            display: inline-block;
+            text-transform: uppercase;
+            color: var(--at-common-white);
+        }
+
+        &-shape {
+            display: inline-block;
+            margin: 0 20px;
+        }
+
+        &-inner {
+            border-bottom: 1px solid #1A3D3B;
+        }
+
+        &-3 {
+            & .at-text-slider-inner {
+                border-top: 1px solid #1A3D3B;
+                border-bottom: 1px solid #1A3D3B;
+            }
+        }
+
+    }
+
+    &-box2 {
+        & .at-text-slider {
+            &-title {
+                font-size: 96px;
+                font-style: italic;
+                color: transparent;
+                display: inline-block;
+                text-transform: inherit;
+                font-family: var(--at-ff-heading);
+                -webkit-text-stroke: 1px var(--at-theme-primary);
+            }
+
+            &-inner {
+                border-top: 1px solid var(--at-theme-primary);
+                border-bottom: 1px solid var(--at-theme-primary);
+
+                &.at-border-t0 {
+                    border-top: 0;
+                }
+            }
+        }
+    }
+}
+
+.slide-transtion {
+    & .swiper-slide {
+        width: auto;
+    }
+}
+
+.slide-transtion {
+    -webkit-transition-timing-function: linear;
+    transition-timing-function: linear;
+}

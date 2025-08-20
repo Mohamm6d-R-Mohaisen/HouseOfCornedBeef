@@ -1,0 +1,191 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  7.20 testimonial css
+/*----------------------------------------*/
+
+.#{$theme-prefix}-testimonial {
+    &-2-title {
+        &-box {
+            @media #{$lg,$md,$sm,$xs} {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    &-qoute {
+
+        &-1,
+        &-2 {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        &-2 {
+            top: 0;
+            left: auto;
+            right: 0;
+        }
+    }
+
+    &-dsc {
+        & p {
+            font-weight: 400;
+            font-size: 24px;
+            line-height: 1.4;
+            margin: 0 20px;
+            font-family: var(--at-ff-heading);
+            color: var(--at-common-white);
+            @media #{$md,$sm,$xs} {
+                margin: 0;
+            }
+            @media #{$xs} {
+                font-size: 23px;
+            }
+        }
+    }
+
+    &-author {
+        &-thumb {
+            & img {
+                width: 54px;
+                height: 54px;
+                border-radius: 50%;
+            }
+        }
+
+        &-title {
+            font-weight: 400;
+            font-size: 18px;
+            line-height: 1;
+            color: var(--at-common-white);
+            margin-bottom: 3px;
+        }
+
+        &-content{
+            & span{
+                font-size: 12px;
+                color: var(--at-theme-primary);
+                text-transform: uppercase;
+            }
+        }
+    }
+
+    &-review {
+        width: 88px;
+        height: 22px;
+        line-height: 1;
+        border-radius: 30px;
+        display: inline-block;
+        border: 1px solid #1A3D3B;
+
+        & span {
+            font-weight: 900;
+            font-size: 10px;
+            line-height: 1;
+            color: var(--at-theme-primary);
+        }
+    }
+
+    &-control{
+        display: inline-block;
+    }
+
+    &-number {
+        & .swiper {
+            &-pagination {
+                &-bullet {
+                    width: 36px;
+                    height: 1px;
+                    line-height: 2;
+                    font-size: 14px;
+                    font-weight: 500;
+                    margin-bottom: 10px;
+                    color: var(--at-common-white);
+                    background-color: #1A3D3B;
+                    @include at-transition();
+
+                    &-active {
+                        background-color: var(--at-theme-primary);
+                    }
+                }
+            }
+        }
+        @media #{$sm,$xs} {
+            margin-top: 40px;
+        }
+    }
+}
+
+.#{$theme-prefix}-testi {
+    &-2 {
+        &-wrapper {
+            & .at-testimonial {
+                &-review {
+                    width: auto;
+                    height: auto;
+                    border: 0;
+                }
+
+                &-number {
+                    height: 22px;
+                    display: inline-block;
+                    border-top: 1px solid #1a3d3b;
+                    padding: 8px 0px 0px 0px;
+
+                    & .swiper {
+                        &-pagination {
+                            &-bullet {
+                                width: auto;
+                                height: auto;
+
+                                &:not(:last-child) {
+                                    margin-right: 30px;
+                                }
+
+                                &-active {
+                                    background: none;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                &-dsc{
+                    & p{
+                        margin: 0;
+                    }
+                }
+            }
+        }
+
+        &-active {
+            margin-left: 310px;
+            margin-right: -200px;
+            @media #{$x4l} {
+                margin-left: 210px;
+            }
+
+            @media #{$x3l} {
+                margin-left: 150px;
+            }
+            
+            @media #{$xxl} {
+                margin-left: 50px;
+            }
+
+            @media #{$xl,$lg,$md,$sm,$xs} {
+                margin-left: 20px;
+            }
+            
+            @media #{$sm,$xs} {
+                margin-right: 20px;
+            }
+
+            & .swiper-slide {
+                margin-right: 0;
+            }
+        }
+    }
+}

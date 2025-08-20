@@ -1,0 +1,74 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  7.16 history css
+/*----------------------------------------*/
+
+.#{$theme-prefix}-history {
+    &-since {
+        font-size: 14px;
+        display: block;
+    }
+
+    &-title {
+        font-weight: 400;
+        font-size: 48px;
+        line-height: 1.2;
+        display: inline-block;
+        @media #{$lg} {
+            font-size: 35px;
+        }
+        @media #{$lg,$md,$sm,$xs} {
+            margin-bottom: 40px;
+        }
+        @media #{$xs} {
+            font-size: 30px;
+        }
+    }
+
+    &-thumb {
+        overflow: hidden;
+
+        & img {
+            width: 100%;
+            overflow: hidden;
+            @include at-transition(1.3s);
+        }
+    }
+
+    &-item {
+        &:hover {
+            & .at-history {
+                &-thumb {
+                    & img {
+                        transform: scale(1.1);
+                    }
+                }
+            }
+        }
+    }
+
+    &-active {
+        margin-top: -8px;
+        margin-left: 300px;
+        margin-right: -400px;
+
+        @media #{$xxl} {
+            margin-left: 130px;
+            margin-right: -300px;
+        }
+
+        @media #{$xl} {
+            margin-left: 0;
+            margin-right: -365px;
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            margin-left: 0;
+        }
+        @media #{$sm,$xs} {
+            margin-left: 0;
+            margin-right: 0;
+        }
+    }
+}

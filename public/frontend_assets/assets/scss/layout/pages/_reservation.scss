@@ -1,0 +1,32 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  7.18 reservation css
+/*----------------------------------------*/
+
+.#{$theme-prefix}-reservation{
+    &-title{
+        &-box {
+            @media #{$md,$sm,$xs} {
+                margin-bottom: 50px;
+            }
+        }
+    }
+    &-comment{
+        & textarea{
+            height: 200px;
+        }
+    }
+
+    & .at-cta-input input {
+        backdrop-filter: blur(0);
+        background: none;
+        border-color: var(--at-border-2);
+        &::placeholder{
+            color: var(--at-text-body);
+        }
+        &:focus{
+            border-color: var(--at-theme-primary);
+        }
+    }
+}

@@ -1,0 +1,165 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  7.21 video css
+/*----------------------------------------*/
+
+.#{$theme-prefix}-video {
+    &-title {
+        font-style: italic;
+        font-weight: 400;
+        font-size: 250px;
+        line-height: 1;
+        text-transform: capitalize;
+        color: transparent;
+        -webkit-text-stroke: 1px var(--at-theme-primary);
+        -webkit-text-stroke-width: 2px;
+
+        @media #{$xxl} {
+            font-size: 210px;
+        }
+
+        @media #{$xl} {
+            font-size: 170px;
+        }
+
+        @media #{$lg} {
+            font-size: 160px;
+        }
+
+        @media #{$md} {
+            font-size: 130px;
+        }
+
+        @media #{$sm} {
+            font-size: 100px;
+        }
+
+        @media #{$xs} {
+            font-size: 55px;
+        }
+    }
+
+    &-action {
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        top: 50%;
+        display: inline-block;
+        transform: translateY(-50%);
+        left: 0;
+        right: 0;
+        text-align: center;
+        margin: auto;
+        z-index: 2;
+
+        @media #{$xs} {
+            top: 25%;
+            scale: .6;
+        }
+    }
+
+    &-shape {
+
+        &-1,
+        &-2 {
+            position: absolute;
+            right: 0;
+            left: 0;
+            text-align: center;
+            margin: auto;
+        }
+
+        &-1 {
+            top: 25px;
+            animation: rotate1 15s linear infinite;
+        }
+
+        &-2 {
+            top: 0;
+            animation: rotate2 15s linear infinite;
+        }
+    }
+
+    &-icon {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        color: var(--at-common-white);
+        transform: translateY(-50%);
+        text-align: center;
+    }
+
+    &-thumb {
+        position: relative;
+
+        &-box {
+            margin-top: -60px;
+
+            @media #{$lg,$md} {
+                margin-top: -40px;
+            }
+
+            @media #{$sm,$xs} {
+                margin-top: -25px;
+            }
+
+            @media #{$xs} {
+                margin-top: -17px;
+            }
+
+            &.video-box2{
+                margin-top: 0;
+            }
+        }
+
+        &::before {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            content: "";
+            background: rgba($color: #000000, $alpha: .20);
+            z-index: 2;
+        }
+    }
+
+    &-wrapp {
+        padding-left: 150px;
+        padding-right: 150px;
+
+        @media #{$xxl,$xl,$lg,$md} {
+            padding-right: 30px;
+            padding-left: 30px;
+        }
+
+        @media #{$sm,$xs} {
+            padding-right: 0;
+            padding-left: 0;
+        }
+
+        @media #{$md,$sm} {
+            margin-top: -20px;
+        }
+    }
+
+}
+
+.at-circle-shape {
+    position: absolute;
+    top: 29%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    margin: auto;
+
+    @media #{$x4l} {
+        top: 33%;
+    }
+
+    @media #{$x3l} {
+        top: 35%;
+    }
+}

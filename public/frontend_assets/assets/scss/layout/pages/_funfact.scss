@@ -1,0 +1,48 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  7.6 funfact css
+/*----------------------------------------*/
+
+.#{$theme-prefix}-funfact {
+    &-wrapp {
+        @media #{$xl,$lg} {
+            margin: 0 30px;
+        }
+        @media #{$md,$sm,$xs} {
+            margin: 0 80px;
+        }
+    }
+
+    &-item {
+        @media #{$md,$sm,$xs} {
+            margin-bottom: 30px;
+        }
+        & p{
+            text-align: center;
+            margin-bottom: 0;
+            @media #{$md,$sm,$xs} {
+                text-align: start;
+            }
+        }
+
+        &.last-item{
+            @media #{$md,$sm,$xs} {
+                margin-bottom: 0
+            }
+        }
+    }
+
+    &-title {
+        font-weight: 400;
+        font-size: 96px;
+        line-height: 1;
+        color: transparent;
+        -webkit-text-stroke: 1px var(--at-theme-primary);
+        text-transform: lowercase;
+        margin-bottom: 0;
+        @media #{$xs} {
+            font-size: 70px;
+        }
+    }
+}

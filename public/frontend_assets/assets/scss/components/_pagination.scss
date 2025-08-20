@@ -1,0 +1,49 @@
+@use '../utils' as *;
+
+/*----------------------------------------*/
+/*  2.7 Pagination
+/*----------------------------------------*/
+
+.#{$theme-prefix}-pagination{
+    & .swiper-pagination-bullet {
+        width: 20px;
+        height: 20px;
+        background: none;
+        display: inline-block;
+        border-radius: 50%;
+        opacity: 1;
+        position: relative;
+        margin: 0 7px;
+        border: 1px solid rgba($color: #fff, $alpha: .10) transparent;
+        @include at-transition();
+
+        &::after {
+            position: absolute;
+            content: "";
+            height: 4px;
+            width: 4px;
+            top: 7px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            margin: auto;
+            display: inline-block;
+            background: none;
+            transition: 0.3s;
+            transform: translate(-50%, -50%);
+            transform: rotate(45deg);
+            border: 1px solid rgba($color: #fff, $alpha: .10);
+        }
+
+        &-active {
+            border: 1px solid rgba($color: #fff, $alpha: .10);
+
+            &.swiper-pagination-bullet {
+                &::after {
+                    border: 1px solid var(--at-theme-primary);
+                }
+            }
+
+        }
+    }
+}

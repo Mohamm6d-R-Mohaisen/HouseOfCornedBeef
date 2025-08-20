@@ -1,0 +1,44 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  7.3 brand css
+/*----------------------------------------*/
+
+.#{$theme-prefix}-brand {
+    &-wrapp {
+        border: 1px solid var(--at-theme-primary);
+        border-right: 0;
+        border-left: 0;
+    }
+
+    &-thumb {
+        text-align: center;
+
+        & a {
+            text-align: center;
+        }
+    }
+
+    &-active {
+        & .swiper-wrapper {
+            display: flex;
+            justify-content: space-between;
+        }
+    }
+
+    &-2-wrapper {
+        & .at-brand {
+            &-item {
+                padding: 70px;
+                margin-top: -1px;
+                margin-left: -1px;
+                border: 1px solid var(--at-border-2);
+            }
+        }
+    }
+
+    &-3-wrapper {
+        border-top: 0;
+        border-bottom: 1px solid var(--at-theme-primary);
+    }
+}

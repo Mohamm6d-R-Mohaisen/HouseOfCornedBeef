@@ -1,0 +1,161 @@
+@use '../utils' as *;
+
+/*----------------------------------------*/
+/*  2.2 Buttons
+/*----------------------------------------*/
+
+.#{$theme-prefix}-btn {
+    &-primary {
+        position: relative;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 1;
+        padding: 17px 35px;
+        display: inline-block;
+        text-transform: capitalize;
+        color: var(--at-common-white);
+        border: 1px solid var(--at-theme-primary);
+        @include at-transition();
+
+        &::before,
+        &::after {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            top: 50%;
+            content: "";
+            rotate: 50deg;
+            transform: translateY(-50%);
+            border: 1px solid var(--at-theme-primary);
+            @include at-transition();
+        }
+
+        &::before {
+            left: 20px;
+        }
+
+        &::after {
+            right: 20px;
+        }
+
+        &.solid-btn {
+            color: var(--at-common-white);
+            background-color: var(--at-theme-primary);
+
+            &::before,
+            &::after {
+                border: 1px solid var(--at-common-white);
+            }
+        }
+
+        &:hover {
+            color: var(--at-common-black);
+            border: 1px solid var(--at-common-white);
+            background: var(--at-common-white);
+
+            &::before,
+            &::after {
+                border: 1px solid var(--at-common-black);
+            }
+        }
+    }
+
+    &-secondary {
+        text-transform: capitalize;
+        color: var(--at-theme-primary);
+
+        &.at-line-hover {
+            &::after {
+                bottom: 3px;
+                background: var(--at-theme-primary);
+            }
+        }
+
+        &:hover {
+            color: var(--at-theme-primary);
+        }
+    }
+}
+
+.cursor-outer {
+    margin-left: -15px;
+    margin-top: -15px;
+    width: 30px;
+    height: 30px;
+    border: 2px solid #000;
+    box-sizing: border-box;
+    z-index: 10000000;
+    opacity: 0.5;
+    transition: all 0.08s ease-out;
+}
+
+.mouseCursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    border-radius: 50%;
+    transform: translateZ(0);
+    visibility: hidden;
+    text-align: center;
+}
+
+.cursor-inner {
+    margin-left: -3px;
+    margin-top: -3px;
+    width: 6px;
+    height: 6px;
+    z-index: 10;
+    background-color: var(--at-theme-primary);
+    transition: width 0.3s ease-in-out, height 0.3s ease-in-out, margin 0.3s ease-in-out, opacity 0.3s ease-in-out;
+
+    & span {
+        color: var(--at-common-white);
+        opacity: 0;
+        text-transform: capitalize;
+        letter-spacing: 1px;
+        font-size: 18px;
+    }
+
+    &.cursor-big {
+        & span {
+            opacity: 1;
+        }
+    }
+}
+
+.mouseCursor.cursor-big {
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 500;
+    width: 120px;
+    height: 120px;
+    display: inline-block;
+    color: var(--at-common-white);
+    background: var(--at-theme-primary);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mouseCursor.cursor-small.cursor-big {
+    width: 75px;
+    height: 75px;
+
+    & span {
+        transform: rotate(0);
+    }
+}
+
+.mouseCursor.cursor-big {
+    &.cursor-outer {
+        display: none;
+    }
+}
+
+.at-cursor-point-area {
+    cursor: none;
+}

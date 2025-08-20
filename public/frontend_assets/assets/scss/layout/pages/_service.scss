@@ -1,0 +1,320 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  7.10 service css
+/*----------------------------------------*/
+
+.#{$theme-prefix}-service {
+    &-border {
+        width: 100%;
+        display: inline-block;
+        border-top: 1px solid var(--at-theme-primary);
+
+        @media #{$lg,$md,$sm,$xs} {
+            padding-top: 80px;
+        }
+    }
+
+    &-wrapp {
+        padding: 60px 8px;
+        border: 1px solid var(--at-theme-primary);
+
+        & .row {
+            [class*="col-"] {
+                &:last-child {
+                    & .at-service {
+                        &-item {
+                            margin-bottom: 0;
+                            &::after {
+                                display: none;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    &-item {
+        position: relative;
+        padding: 0 30px;
+
+        @media #{$lg,$md,$sm,$xs} {
+            margin-bottom: 40px;
+        }
+
+        &::after {
+            position: absolute;
+            width: 1px;
+            height: 88%;
+            top: 50%;
+            right: -3.7%;
+            content: "";
+            transform: translateY(-50%);
+            background: rgba($color: #fff, $alpha: .06);
+        }
+    }
+
+    &-thumb{
+        & a{
+            & img{
+                width: 100%;
+            }
+        }
+    }
+
+    &-icon {
+        & span {
+            color: var(--at-theme-primary);
+        }
+    }
+
+    &-title {
+        font-weight: 400;
+        font-size: 24px;
+        line-height: 1;
+        color: var(--at-common-white);
+
+        & br {
+            @media #{$xs} {
+                display: none;
+            }
+        }
+
+        &-box {
+            @media #{$md,$sm,$xs} {
+                margin-bottom: 50px;
+            }
+        }
+    }
+
+    &-btn {
+        display: inline-block;
+        @include rounded-btn(54px, 54px, 54px, 50%);
+        border: 1px solid rgba($color: #fff, $alpha: .06);
+
+        & span {
+            width: 20px;
+            height: 20px;
+            overflow: hidden;
+            position: relative;
+            display: inline-block;
+            color: var(--at-theme-primary);
+
+            & svg {
+                @extend %transition;
+                @extend %svg-2;
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                @include at-transition(all, 0.2s);
+
+                &:last-child {
+                    left: -12px;
+                    opacity: 0;
+                }
+            }
+        }
+
+        &:hover {
+            & span {
+                & svg {
+                    &:first-child {
+                        left: 30px;
+                    }
+
+                    &:last-child {
+                        opacity: 1;
+                        left: 0;
+                        visibility: visible;
+                    }
+                }
+            }
+        }
+    }
+
+    &-inner {
+        & .at-service {
+            &-item {
+                position: static;
+                padding: 0;
+
+                &::after {
+                    display: none;
+                }
+
+                @media #{$lg,$md,$sm,$xs} {
+                    margin-bottom: 0;
+                }
+            }
+
+            &-active {
+                margin: 0 -95px;
+            }
+        }
+    }
+
+    &-details {
+        &-wrapper {
+            & .at-faq-accordion-box{
+                @media #{$md,$sm,$xs} {
+                    margin-bottom: 60px;
+                }
+            }
+        }
+
+        &-link {
+            & ul {
+                & li {
+                    display: block;
+                    margin-bottom: 8px;
+
+                    &:last-child {
+                        margin-bottom: 0;
+                    }
+
+                    &:hover {
+                        & a {
+                            color: var(--at-theme-primary);
+
+                            & i {
+                                color: var(--at-common-white);
+                                background: var(--at-theme-primary);
+                            }
+                        }
+                    }
+
+                    & a {
+                        position: relative;
+                        display: block;
+                        font-size: 16px;
+                        font-weight: 700;
+                        line-height: 2;
+                        padding: 11px 20px;
+                        border-radius: 15px;
+                        color: var(--at-common-white);
+                        background: var(--at-green-1);
+                        box-shadow: 0px 2px 0px 0px rgba(200, 200, 200, 0.004);
+                        @include at-transition();
+
+                        & i {
+                            position: absolute;
+                            font-size: 20px;
+                            width: 56px;
+                            height: 56px;
+                            top: 0;
+                            right: -1px;
+                            line-height: 56px;
+                            text-align: center;
+                            color: var(--at-common-white);
+                            border-radius: 15px;
+                            @include at-transition();
+                        }
+                    }
+                }
+            }
+        }
+
+        &-banner {
+            padding: 40px;
+            width: 100%;
+            height: 360px;
+            overflow: hidden;
+            border-radius: 15px;
+            background: var(--at-green-1);
+            box-shadow: 0px 0px 40px 0px rgba(17, 14, 35, 0.08);
+
+            @media #{$sm,$xs} {
+                padding: 30px;
+            }
+
+            & h3 {
+                font-size: 30px;
+                font-weight: 600;
+                line-height: 1;
+                margin-bottom: 40px;
+            }
+
+            & a {
+                display: inline;
+            }
+
+            &-shape {
+                position: absolute;
+                left: 0;
+                bottom: 40px;
+                animation: spin-1 3000ms forwards infinite alternate;
+                transform-origin: bottom left;
+            }
+
+            &-thumb {
+                position: absolute;
+                bottom: -50%;
+
+                @media #{$md} {
+                    bottom: -100%;
+                    right: 0;
+                }
+
+                @media #{$sm} {
+                    bottom: auto;
+                }
+
+                @media #{$xs} {
+                    bottom: -36%;
+                }
+            }
+        }
+
+        &-title {
+            font-size: 36px;
+            color: var(--at-common-black);
+        }
+
+        &-notes {
+            padding: 30px 40px;
+            border-radius: 15px;
+            background-color: rgb(255, 255, 255);
+            box-shadow: 0px 4px 40px 0px rgba(30, 22, 22, 0.08);
+
+            & p {
+                font-size: 16px;
+                font-weight: 700;
+                margin-right: 50px;
+                margin-bottom: 0;
+                color: var(--at-common-black);
+            }
+        }
+
+        &-list {
+            &-item {
+                margin-bottom: 30px;
+            }
+
+            &-icon {
+                & span {
+                    font-size: 27px;
+                    width: 60px;
+                    height: 60px;
+                    line-height: 60px;
+                    text-align: center;
+                    display: inline-block;
+                    color: var(--at-common-white);
+                    background: var(--at-theme-primary);
+                    border-radius: 50%;
+                    margin-right: 20px;
+
+                    &.icon-2 {
+                        background: var(--at-common-black);
+                    }
+                }
+            }
+
+            &-text {
+                & p {
+                    margin-bottom: 0;
+                }
+            }
+        }
+    }
+}

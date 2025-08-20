@@ -1,0 +1,91 @@
+@use '../../utils' as *;
+/*----------------------------------------*/
+/*  3.2 Header Style 2
+/*----------------------------------------*/
+
+.#{$theme-prefix}-header {
+    &-2 {
+        &-wrapper {
+            @media #{$md,$sm,$xs} {
+                padding-top: 20px;
+            }
+
+            & .at-header {
+                &-top {
+                    padding-bottom: 7px;
+                    margin-bottom: 20px;
+                }
+
+                &-logo {
+                    left: 0;
+                }
+
+                &-info {
+                    border: 0;
+                    padding-bottom: 0;
+
+                    &-right {
+                        & a {
+                            color: #84A1A0;
+
+                            & span {
+                                color: var(--at-common-white);
+                            }
+                        }
+                    }
+
+                    &::after {
+                        display: none;
+                    }
+
+                    &-social {
+                        &-list {
+                            & ul {
+                                & li {
+                                    display: inline-block;
+
+                                    &:not(:last-child) {
+                                        margin-right: 6px;
+                                    }
+
+                                    & a {
+                                        margin-right: 0;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            & .header-sticky {
+                @media #{$md,$sm,$xs} {
+                    padding-top: 15px;
+                    padding-bottom: 15px;
+                }
+            }
+        }
+
+        @media #{$md,$sm,$xs} {
+            padding: 20px 0;
+        }
+
+        & .header {
+            &-main-menu {
+                &>nav {
+                    &>ul {
+                        &>li {
+                            &:not(:last-child) {
+                                @media #{$lg} {
+                                    padding-right: 30px;
+                                    margin-right: 30px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+}

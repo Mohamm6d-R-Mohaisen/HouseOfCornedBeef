@@ -1,0 +1,104 @@
+@use '../utils' as *;
+
+/*----------------------------------------*/
+/*  2.10 Accordion
+/*----------------------------------------*/
+.#{$theme-prefix}-faq {
+    &-accordion-box {
+        & .accordion {
+            &-items {
+                position: relative;
+                margin-bottom: 20px;
+            }
+
+            &-header {
+                background-color: var(--at-green-1);
+                box-shadow: 0px 4px 20px 0px rgba(16, 23, 40, 0.06);
+                margin-bottom: -10px;
+
+            }
+
+            &-icon {
+                position: absolute;
+                width: 25px;
+                height: 25px;
+                top: 17px;
+                left: 30px;
+                display: inline-block;
+                background: var(--at-theme-primary);
+                border-radius: 50%;
+                @include at-transition();
+
+                &::before {
+                    position: absolute;
+                    content: "";
+                    width: 2px;
+                    height: 8px;
+                    left: 50%;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    background-color: #fff;
+                    border-radius: 2px;
+                    transition: 0.4s;
+                    @include at-transition();
+                }
+
+                &::after {
+                    position: absolute;
+                    content: "";
+                    width: 8px;
+                    height: 2px;
+                    left: 50%;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    background-color: #fff;
+                    border-radius: 2px;
+                    @include at-transition();
+                }
+            }
+
+            &-buttons {
+                width: 100%;
+                font-size: 16px;
+                font-weight: 700;
+                text-align: left;
+                padding: 18px 0;
+                padding-left: 74px;
+                color: var(--at-common-white);
+                @include at-transition();
+
+                &:not(.collapsed) {
+                    color: var(--at-common-white);
+                    background: var(--at-theme-primary);
+
+                    & .accordion {
+                        &-icon {
+                            background: var(--at-common-white);
+
+                            &::before {
+                                background: var(--at-common-black);
+                                transform: translate(-50%, -50%) rotate(90deg);
+                            }
+
+                            &::after {
+                                background: var(--at-common-black);
+                            }
+                        }
+                    }
+                }
+            }
+
+            &-body {
+                border-radius: 0 0 15px 15px;
+                background-color: var(--at-green-1);
+                box-shadow: 0px 4px 20px 0px rgba(16, 23, 40, 0.06);
+                padding: 30px 27px 20px 27px;
+                @include at-transition();
+
+                & p {
+                    margin: 0;
+                }
+            }
+        }
+    }
+}

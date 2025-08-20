@@ -1,0 +1,156 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  7.7 hero css
+/*----------------------------------------*/
+
+.#{$theme-prefix}-hero {
+    &-wrapper {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        top: 215px;
+        padding-bottom: 360px;
+
+        @media #{$lg} {
+            top: 174px;
+            padding-bottom: 285px;
+        }
+
+        @media #{$md} {
+            top: 100px;
+            padding-bottom: 240px;
+        }
+
+        @media #{$sm} {
+            top: 126px;
+            padding-bottom: 235px;
+        }
+
+        @media #{$xs} {
+            top: 130px;
+            padding-bottom: 235px;
+        }
+
+    }
+
+    &-info {
+        & a {
+            @include at-transition();
+
+            &:hover {
+                color: var(--at-theme-primary);
+            }
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            margin-right: 0;
+        }
+    }
+
+    &-title-box {
+        @media #{$xs} {
+            margin-bottom: 25px;
+        }
+
+        & .at-slider {
+            &-title {
+                opacity: 1;
+                visibility: visible;
+                @media #{$xs} {
+                    font-size: 60px;
+                }
+
+                &>span {
+                    margin-left: 0;
+                }
+            }
+        }
+    }
+
+    &-thumb {
+        position: relative;
+        margin-top: -42px;
+
+        &::before {
+            position: absolute;
+            width: 94%;
+            height: 100%;
+            bottom: -30px;
+            left: 50px;
+            content: "";
+            border: 1px solid var(--at-theme-primary);
+
+            @media #{$md} {
+                width: 86%;
+                left: 51px;
+            }
+
+            @media #{$sm,$xs} {
+                display: none;
+            }
+        }
+    }
+
+    &-brand {
+        &-wrapp {
+            position: absolute;
+            top: 18%;
+            right: 7.8%;
+            @media #{$lg,$md,$sm,$xs} {
+                top: 20%;
+            }
+            @media #{$lg} {
+                right: 5%;
+            }
+        }
+
+        &-item {
+            &:not(:last-child) {
+                margin-bottom: 60px;
+            }
+        }
+    }
+
+    &-left {
+        position: relative;
+        top: 13px;
+
+        @media #{$md} {
+            top: 80px;
+        }
+
+        @media #{$sm,$xs} {
+            top: 50px;
+        }
+
+        & .at-about {
+            &-opening {
+                padding-bottom: 40px;
+                margin-bottom: 40px;
+                margin-right: 55px;
+                border-bottom: 1px solid #1A3D3B;
+
+                @media #{$lg,$md,$sm,$xs} {
+                    margin-right: 0;
+                }
+                @media #{$md,$sm,$xs} {
+                    padding-bottom: 20px;
+                    margin-bottom: 20px;
+                }
+
+                & p {
+                    @media #{$lg,$md,$sm,$xs} {
+                        font-size: 14px;
+                    }
+                }
+            }
+        }
+    }
+
+    &-text {
+        & p {
+            margin-bottom: 0;
+        }
+    }
+}

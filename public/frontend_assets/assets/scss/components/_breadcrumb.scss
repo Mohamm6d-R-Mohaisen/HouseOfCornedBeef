@@ -1,0 +1,48 @@
+@use '../utils' as *;
+
+/*----------------------------------------*/
+/*  2.9 Breadcrumb
+/*----------------------------------------*/
+
+.#{$theme-prefix}-breadcrumb {
+    &-shape {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        text-align: center;
+        margin: auto;
+        transform: translateY(-50%);
+    }
+
+    &-title {
+        font-weight: 400;
+        font-size: 64px;
+        line-height: 109%;
+        text-align: center;
+
+        @media #{$xs} {
+            font-size: 45px;
+        }
+
+        &>span {
+            display: block;
+            color: var(--at-theme-primary);
+        }
+    }
+
+    &-space {
+        padding-top: 230px;
+        padding-bottom: 167px;
+
+        @media #{$lg} {
+            padding-top: 180px;
+            padding-bottom: 130px;
+        }
+
+        @media #{$md,$sm,$xs} {
+            padding-top: 125px;
+            padding-bottom: 130px;
+        }
+    }
+}

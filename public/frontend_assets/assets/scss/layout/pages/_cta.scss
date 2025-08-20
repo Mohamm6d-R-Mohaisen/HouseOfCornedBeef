@@ -1,0 +1,100 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  7.12 cta css
+/*----------------------------------------*/
+
+.#{$theme-prefix}-cta {
+    &-bg {
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        margin-top: 64px;
+
+        &::before {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            content: "";
+            background: #000;
+            opacity: .6;
+        }
+    }
+
+    &-wrapper {
+        padding: 58.2px 0;
+        @media #{$lg,$md,$sm,$xs} {
+            padding: 0;
+        }
+    }
+
+    &-title-box {
+        & .at-section-title {
+            margin-top: 0;
+            margin-bottom: 10px;
+            @media #{$lg} {
+                font-size: 40px;
+            }
+        }
+
+        & p {
+            color: rgba($color: #fff, $alpha: .6);
+            margin-bottom: 0;
+        }
+
+        @media #{$md,$sm,$xs} {
+            margin-bottom: 40px;
+        }
+    }
+
+    &-form-box {
+        margin-left: 61px;
+        @media #{$lg,$md,$sm,$xs} {
+            margin-left: 0;
+        }
+    }
+
+    &-input {
+        position: relative;
+        width: 100%;
+        margin-right: 10px;
+
+        & input {
+            height: 54px;
+            color: var(--at-common-white);
+            backdrop-filter: blur(40px);
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba($color: #fff, $alpha: .2);
+            &::placeholder{
+                color: rgba($color: #fff, $alpha: .4);
+            }
+        }
+
+        &-icon {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+        }
+
+        @media #{$sm,$xs} {
+            margin-bottom: 20px;
+        }
+    }
+
+    &-action {
+        & .at-btn-primary {
+            padding: 19px 35px;
+        }
+    }
+
+    &-brand {
+        position: absolute;
+        top: -65px;
+        left: 0;
+        right: 0;
+        text-align: center;
+    }
+}
